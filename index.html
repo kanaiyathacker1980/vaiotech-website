@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaioTech - Simply Connected | AI Platforms, E-Commerce & IT Consulting</title>
+    <meta name="description" content="VaioTech - AI agent platforms, e-commerce solutions, Medusa.js experts, B2B/B2C commerce, CRM, stock management. Creators of Zivvo.ai. Established 2008. Financial Services, Media & Banking.">
+    <link rel="icon" type="image/jpeg" href="images/logo.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-dark: #4A1D8E;
+            --purple: #6B3FA0;
+            --purple-light: #8B5FBF;
+            --blue: #3B82C4;
+            --blue-light: #5BA3E0;
+            --pink: #C84B8A;
+            --gray-50: #F8F9FC;
+            --gray-100: #F0F1F5;
+            --gray-200: #E2E4EA;
+            --gray-300: #D1D5DB;
+            --gray-600: #545B6E;
+            --gray-700: #3D4355;
+            --gray-900: #1A1D2B;
+            --green: #10B981;
+            --orange: #F59E0B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-700);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .nav-logo img { height: 56px; width: auto; }
+
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--purple); }
+
+        .nav-cta {
+            background: var(--purple);
+            color: #fff !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .nav-cta:hover { background: var(--purple-dark) !important; color: #fff !important; }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-700);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--gray-50) 0%, #EDE7F6 50%, #E3F2FD 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-ctas { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+        .hero-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(107,63,160,0.3); }
+
+        .hero-cta-secondary {
+            display: inline-block;
+            background: #fff;
+            color: var(--purple);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--purple-light);
+            transition: all 0.2s;
+        }
+        .hero-cta-secondary:hover { background: var(--purple); color: #fff; }
+
+        .hero-badges {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge { text-align: center; }
+        .hero-badge .number { font-size: 2rem; font-weight: 800; color: var(--purple); }
+        .hero-badge .label { font-size: 0.8rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* Sections */
+        section { padding: 5rem 1.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .container-wide { max-width: 1200px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title { font-size: 2.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 1rem; }
+        .section-desc { color: var(--gray-600); max-width: 650px; margin-bottom: 3rem; font-size: 1.05rem; }
+        .section-desc-center { text-align: center; max-width: 650px; margin: 0 auto 3rem; }
+        .text-center { text-align: center; }
+
+        /* Services */
+        .services { background: #fff; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(107,63,160,0.1);
+            border-color: var(--purple-light);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; }
+        .service-card p { font-size: 0.9rem; color: var(--gray-600); }
+        .service-card ul { list-style: none; margin-top: 0.75rem; }
+        .service-card ul li { font-size: 0.85rem; color: var(--gray-600); padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+        .service-card ul li::before { content: "->"; position: absolute; left: 0; color: var(--purple); font-size: 0.75rem; }
+
+        .icon-ai { background: linear-gradient(135deg, #EDE7F6, #E8DEF8); }
+        .icon-app { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+        .icon-cloud { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+        .icon-payment { background: linear-gradient(135deg, #FCE4EC, #F8BBD0); }
+        .icon-api { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+        .icon-ecommerce { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+        .icon-support { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+        .icon-crm { background: linear-gradient(135deg, #FFF8E1, #FFECB3); }
+        .icon-stock { background: linear-gradient(135deg, #E0F2F1, #B2DFDB); }
+        .icon-b2b { background: linear-gradient(135deg, #F1F8E9, #DCEDC8); }
+
+        /* E-Commerce Showcase */
+        .ecommerce-showcase { background: var(--gray-900); color: #fff; padding: 6rem 1.5rem; }
+        .ecommerce-showcase .section-label { color: var(--blue-light); }
+        .ecommerce-showcase .section-title { color: #fff; }
+        .ecommerce-showcase .section-desc { color: rgba(255,255,255,0.7); }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .showcase-grid.reverse { direction: rtl; }
+        .showcase-grid.reverse > * { direction: ltr; }
+
+        .showcase-text h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .showcase-text p { color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 0.95rem; }
+        .showcase-text ul { list-style: none; }
+        .showcase-text ul li {
+            padding: 0.4rem 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .showcase-text ul li .check { color: var(--green); font-weight: bold; }
+
+        .showcase-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .medusa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+        }
+
+        /* Capabilities Section */
+        .capabilities { background: #fff; }
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cap-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s;
+        }
+        .cap-card:hover { transform: translateY(-3px); }
+
+        .cap-card .cap-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+        .cap-card h4 { font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; }
+        .cap-card p { font-size: 0.8rem; color: var(--gray-600); }
+
+        /* B2B/B2C Section */
+        .commerce-models { background: var(--gray-50); }
+        .models-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .model-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .model-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+        .model-header {
+            padding: 2rem 2rem 1rem;
+        }
+
+        .model-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag-b2b { background: #EDE7F6; color: var(--purple); }
+        .tag-b2c { background: #E3F2FD; color: var(--blue); }
+
+        .model-card h3 { font-size: 1.3rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.75rem; }
+        .model-card > p, .model-header p { font-size: 0.9rem; color: var(--gray-600); padding: 0 2rem; }
+        .model-header p { padding: 0; }
+
+        .model-features {
+            padding: 1rem 2rem 2rem;
+            list-style: none;
+        }
+        .model-features li {
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .model-features li:last-child { border-bottom: none; }
+        .model-features .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-purple { background: var(--purple); }
+        .dot-blue { background: var(--blue); }
+
+        /* Integration Section */
+        .integrations { background: #fff; }
+        .int-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .int-card {
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: border-color 0.2s;
+        }
+        .int-card:hover { border-color: var(--purple-light); }
+
+        .int-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: var(--gray-50);
+            flex-shrink: 0;
+        }
+
+        .int-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+        .int-card p { font-size: 0.75rem; color: var(--gray-600); }
+
+        /* Industries */
+        .industries { background: var(--gray-50); }
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .industry-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s;
+        }
+        .industry-card:hover { transform: translateY(-3px); }
+
+        .industry-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .industry-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; }
+        .industry-card p { font-size: 0.85rem; color: var(--gray-600); }
+
+        /* Process */
+        .process { background: #fff; }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step { text-align: center; position: relative; }
+        .step-num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .process-step h4 { font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; }
+        .process-step p { font-size: 0.85rem; color: var(--gray-600); }
+
+        /* About */
+        .about { background: var(--gray-50); }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 { font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: 1rem; }
+        .about-text p { color: var(--gray-600); margin-bottom: 1rem; }
+
+        .about-highlights { list-style: none; margin-top: 1.5rem; }
+        .about-highlights li {
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .about-highlights li::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            flex-shrink: 0;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 16px;
+            padding: 3rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .about-visual .year { font-size: 4rem; font-weight: 700; opacity: 0.9; }
+        .about-visual .since { font-size: 1.1rem; opacity: 0.8; margin-bottom: 2rem; }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-stat { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 1rem; }
+        .about-stat .num { font-size: 1.5rem; font-weight: 700; }
+        .about-stat .lbl { font-size: 0.8rem; opacity: 0.8; }
+
+        /* Tech Stack */
+        .tech-stack { background: #fff; }
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            background: #fff;
+            transition: all 0.2s;
+        }
+        .tech-tag:hover { border-color: var(--purple); color: var(--purple); }
+
+        /* Contact */
+        .contact { background: var(--gray-50); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 { font-size: 1.25rem; font-weight: 600; color: var(--gray-900); margin-bottom: 1.5rem; }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-item .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item .detail-label { font-size: 0.8rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.05em; }
+        .contact-item .detail-value { color: var(--gray-900); font-weight: 500; }
+        .contact-item a { color: var(--purple); text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        .contact-form {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .contact-form h3 { font-size: 1.25rem; font-weight: 600; color: var(--gray-900); margin-bottom: 1.5rem; }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--gray-700); margin-bottom: 0.35rem; }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { outline: none; border-color: var(--purple); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .form-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(107,63,160,0.3); }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 1.5rem 1.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about p { font-size: 0.85rem; margin-top: 1rem; color: rgba(255,255,255,0.6); }
+        .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+        .footer-brand img { height: 28px; width: auto; filter: brightness(2); }
+        .footer-brand span { font-weight: 600; color: #fff; font-size: 1.1rem; }
+
+        .footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.5rem; }
+        .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-col ul a:hover { color: #fff; }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* Zivvo Showcase */
+        .zivvo-showcase {
+            background: linear-gradient(135deg, #0F0A1E 0%, #1A1040 40%, #0D1B3E 100%);
+            color: #fff;
+            padding: 6rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zivvo-showcase::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(107,63,160,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .zivvo-showcase::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59,130,196,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .zivvo-showcase .container { position: relative; z-index: 1; }
+        .zivvo-showcase .section-label { color: var(--green); }
+        .zivvo-showcase .section-title { color: #fff; font-size: 2.5rem; }
+
+        .zivvo-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .zivvo-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .zivvo-text p { color: rgba(255,255,255,0.75); margin-bottom: 1rem; font-size: 0.95rem; }
+
+        .zivvo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16,185,129,0.15);
+            border: 1px solid rgba(16,185,129,0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--green);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .zivvo-logo-text {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #A78BFA, #60A5FA, var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .zivvo-tagline {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .zivvo-visit {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green), #059669);
+            color: #fff;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1rem;
+        }
+        .zivvo-visit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16,185,129,0.3); }
+
+        .zivvo-visual {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .zivvo-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .zivvo-flow-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .zivvo-flow-step:hover { background: rgba(255,255,255,0.1); }
+
+        .zivvo-flow-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .zf-trigger { background: rgba(245,158,11,0.2); }
+        .zf-knowledge { background: rgba(107,63,160,0.2); }
+        .zf-reason { background: rgba(59,130,196,0.2); }
+        .zf-execute { background: rgba(16,185,129,0.2); }
+        .zf-learn { background: rgba(200,75,138,0.2); }
+
+        .zivvo-flow-step h5 { font-size: 0.85rem; font-weight: 600; color: #fff; }
+        .zivvo-flow-step p { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin: 0; }
+
+        .zivvo-flow-arrow {
+            text-align: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 1.25rem;
+            margin: -0.25rem 0;
+        }
+
+        .zivvo-usecases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .zivvo-usecase {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: background 0.2s;
+        }
+        .zivvo-usecase:hover { background: rgba(255,255,255,0.08); }
+
+        .zivvo-usecase .uc-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .zivvo-usecase h4 { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+        .zivvo-usecase p { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+
+        .zivvo-built-by {
+            margin-top: 3rem;
+            padding: 1.5rem 2rem;
+            background: rgba(107,63,160,0.1);
+            border: 1px solid rgba(107,63,160,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .zivvo-built-by p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            margin: 0;
+        }
+        .zivvo-built-by strong { color: #fff; }
+
+        .zivvo-tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .zivvo-tech-tag {
+            padding: 0.3rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* AI Deep Dive Section */
+        .ai-deep {
+            background: linear-gradient(180deg, #fff 0%, var(--gray-50) 100%);
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .ai-card {
+            padding: 2rem;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ai-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(107,63,160,0.1);
+        }
+
+        .ai-card .ai-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .ai-card h4 { font-size: 1.05rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; }
+        .ai-card p { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 0.75rem; }
+        .ai-card ul { list-style: none; }
+        .ai-card ul li { font-size: 0.8rem; color: var(--gray-600); padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+        .ai-card ul li::before { content: "->"; position: absolute; left: 0; color: var(--purple); font-size: 0.7rem; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 1rem 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--gray-200);
+            }
+            .nav-links.open { display: flex; }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 6rem 1.5rem 3rem; }
+            .about-content { grid-template-columns: 1fr; gap: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero-badges { gap: 1.5rem; }
+            .showcase-grid { grid-template-columns: 1fr; }
+            .showcase-grid.reverse { direction: ltr; }
+            .models-grid { grid-template-columns: 1fr; }
+            .zivvo-hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .zivvo-usecases { grid-template-columns: repeat(2, 1fr); }
+            .ai-grid { grid-template-columns: 1fr; }
+            .zivvo-built-by { flex-direction: column; text-align: center; }
+            .cap-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .cap-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <img src="images/logo.svg" alt="VaioTech">
+        </a>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#zivvo">Zivvo AI</a></li>
+            <li><a href="#ecommerce">E-Commerce</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>AI-Powered Platforms &<br><span>Commerce at Scale</span></h1>
+    <p>We build AI agent platforms, scalable e-commerce ecosystems, and enterprise software. Creators of <strong>Zivvo.ai</strong> — our autonomous AI agent SaaS. Trusted since 2008 across financial services, media, and banking.</p>
+    <div class="hero-ctas">
+        <a href="#contact" class="hero-cta">Start Your Project</a>
+        <a href="#zivvo" class="hero-cta-secondary">Discover Zivvo AI</a>
+    </div>
+    <div class="hero-badges">
+        <div class="hero-badge">
+            <div class="number">18+</div>
+            <div class="label">Years Experience</div>
+        </div>
+        <div class="hero-badge">
+            <div class="number">B2B & B2C</div>
+            <div class="label">Commerce Experts</div>
+        </div>
+        <div class="hero-badge">
+            <div class="number">AI</div>
+            <div class="label">Driven Solutions</div>
+        </div>
+        <div class="hero-badge">
+            <div class="number">Medusa</div>
+            <div class="label">Certified Partner</div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Comprehensive Technology Services</h2>
+        <p class="section-desc">End-to-end technology services designed to accelerate your digital transformation and drive measurable business outcomes across every channel.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon icon-ai">&#129302;</div>
+                <h3>AI & Intelligent Automation</h3>
+                <p>Harness artificial intelligence to automate processes, derive insights from data, and build intelligent systems that scale.</p>
+                <ul>
+                    <li>Machine learning model development</li>
+                    <li>Natural language processing</li>
+                    <li>Predictive analytics & forecasting</li>
+                    <li>AI-powered customer experiences</li>
+                    <li>Intelligent document processing</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-ecommerce">&#128722;</div>
+                <h3>E-Commerce Platforms</h3>
+                <p>Scalable online commerce platforms with Medusa.js, supporting B2B and B2C models with integrated payments and inventory.</p>
+                <ul>
+                    <li>Medusa.js headless commerce</li>
+                    <li>Multi-storefront architecture</li>
+                    <li>Custom checkout flows</li>
+                    <li>Product catalogue management</li>
+                    <li>Multi-currency & multi-region</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-crm">&#128200;</div>
+                <h3>CRM Applications</h3>
+                <p>Custom CRM solutions that centralise customer data, automate sales pipelines, and deliver actionable business intelligence.</p>
+                <ul>
+                    <li>Customer 360 dashboards</li>
+                    <li>Sales pipeline automation</li>
+                    <li>Lead scoring & nurturing</li>
+                    <li>Marketing automation</li>
+                    <li>Reporting & analytics</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-stock">&#128230;</div>
+                <h3>Stock & Inventory Management</h3>
+                <p>Real-time inventory tracking, warehouse management, and supply chain optimisation across multiple locations and channels.</p>
+                <ul>
+                    <li>Multi-warehouse management</li>
+                    <li>Real-time stock tracking</li>
+                    <li>Automated reorder points</li>
+                    <li>Supply chain visibility</li>
+                    <li>Barcode & SKU management</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-app">&#128187;</div>
+                <h3>Custom Application Development</h3>
+                <p>Bespoke software solutions built to your exact specifications, from enterprise platforms to customer-facing applications.</p>
+                <ul>
+                    <li>Web & mobile applications</li>
+                    <li>Enterprise portals & dashboards</li>
+                    <li>Workflow automation tools</li>
+                    <li>Data management systems</li>
+                    <li>Legacy system modernisation</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-cloud">&#9729;&#65039;</div>
+                <h3>Cloud Migration & Infrastructure</h3>
+                <p>Seamless migration to cloud infrastructure with zero downtime strategies, cost optimisation, and managed services.</p>
+                <ul>
+                    <li>AWS, Azure, GCP migrations</li>
+                    <li>Containerisation & Kubernetes</li>
+                    <li>Infrastructure as Code</li>
+                    <li>Cost optimisation strategies</li>
+                    <li>24/7 managed cloud services</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-payment">&#128179;</div>
+                <h3>Payment & Cash Platforms</h3>
+                <p>Secure, compliant payment processing and cash management platforms built for high-volume financial operations.</p>
+                <ul>
+                    <li>Payment gateway integration</li>
+                    <li>PCI DSS compliance</li>
+                    <li>Multi-currency processing</li>
+                    <li>Reconciliation systems</li>
+                    <li>Fraud detection & prevention</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-api">&#128279;</div>
+                <h3>API & System Integration</h3>
+                <p>Connect your systems, data, and third-party services with robust API architectures that enable seamless data flow.</p>
+                <ul>
+                    <li>REST & GraphQL API design</li>
+                    <li>ERP & CRM integrations</li>
+                    <li>Payment provider connectors</li>
+                    <li>Shipping & logistics APIs</li>
+                    <li>Real-time data synchronisation</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon icon-support">&#128736;&#65039;</div>
+                <h3>Support & Maintenance</h3>
+                <p>Proactive monitoring, incident response, and continuous improvement to keep your systems running at peak performance.</p>
+                <ul>
+                    <li>24/7 system monitoring</li>
+                    <li>Performance optimisation</li>
+                    <li>Security patching & updates</li>
+                    <li>SLA-backed support tiers</li>
+                    <li>Disaster recovery planning</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Zivvo AI Platform Showcase -->
+<section class="zivvo-showcase" id="zivvo">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Our SaaS Product</div>
+            <div class="zivvo-logo-text">Zivvo.ai</div>
+            <p class="zivvo-tagline">"Brief your AI, they deliver."</p>
+        </div>
+
+        <div class="zivvo-hero-grid">
+            <div class="zivvo-text">
+                <div class="zivvo-badge">&#9889; Built & Operated by VaioTech</div>
+                <h3>The No-Code AI Agent Platform</h3>
+                <p>Zivvo is VaioTech's flagship SaaS product — a no-code platform where businesses create autonomous AI agents that work 24/7. Think <strong>"Zapier meets AI Agents"</strong> — users configure knowledge, triggers, and tools, and Zivvo handles the AI reasoning loop autonomously.</p>
+                <p>Restaurant owners, freelancers, salon owners, e-commerce businesses, and property managers use Zivvo to automate customer support, follow-ups, appointment reminders, order processing, and more — without writing a single line of code.</p>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 1rem;">Users configure just 3 things:</p>
+                <ul>
+                    <li><span class="check" style="color: var(--green);">&#10003;</span> <strong>Knowledge</strong> — Upload business docs (menus, FAQs, policies)</li>
+                    <li><span class="check" style="color: var(--green);">&#10003;</span> <strong>Triggers</strong> — When should the agent act? (schedule, message, webhook)</li>
+                    <li><span class="check" style="color: var(--green);">&#10003;</span> <strong>Tools</strong> — What can it do? (send email, update spreadsheet, WhatsApp)</li>
+                </ul>
+                <a href="https://zivvo.ai" target="_blank" rel="noopener" class="zivvo-visit">Visit Zivvo.ai &#8594;</a>
+            </div>
+            <div class="zivvo-visual">
+                <div class="zivvo-flow">
+                    <div class="zivvo-flow-step">
+                        <div class="zivvo-flow-icon zf-trigger">&#9889;</div>
+                        <div>
+                            <h5>Trigger Fires</h5>
+                            <p>Schedule, webhook, or incoming message</p>
+                        </div>
+                    </div>
+                    <div class="zivvo-flow-arrow">&#8595;</div>
+                    <div class="zivvo-flow-step">
+                        <div class="zivvo-flow-icon zf-knowledge">&#128218;</div>
+                        <div>
+                            <h5>Load Knowledge Base</h5>
+                            <p>RAG retrieval from uploaded documents</p>
+                        </div>
+                    </div>
+                    <div class="zivvo-flow-arrow">&#8595;</div>
+                    <div class="zivvo-flow-step">
+                        <div class="zivvo-flow-icon zf-reason">&#129504;</div>
+                        <div>
+                            <h5>AI Reasons & Decides</h5>
+                            <p>Claude AI analyses context and picks actions</p>
+                        </div>
+                    </div>
+                    <div class="zivvo-flow-arrow">&#8595;</div>
+                    <div class="zivvo-flow-step">
+                        <div class="zivvo-flow-icon zf-execute">&#9889;</div>
+                        <div>
+                            <h5>Execute Tools</h5>
+                            <p>Send emails, update sheets, message on WhatsApp</p>
+                        </div>
+                    </div>
+                    <div class="zivvo-flow-arrow">&#8595;</div>
+                    <div class="zivvo-flow-step">
+                        <div class="zivvo-flow-icon zf-learn">&#128202;</div>
+                        <div>
+                            <h5>Log & Learn</h5>
+                            <p>Every action logged, real-time dashboard updates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zivvo Use Cases -->
+        <div class="text-center" style="margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700;">Real-World Use Cases</h3>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem;">One engine, infinite possibilities. Here's how businesses use Zivvo.</p>
+        </div>
+        <div class="zivvo-usecases">
+            <div class="zivvo-usecase">
+                <div class="uc-icon">&#127860;</div>
+                <h4>Restaurant WhatsApp Agent</h4>
+                <p>Customer WhatsApps at 10:30 PM with an order. Agent reads the message, checks the menu, calculates the total, sends confirmation, logs to Google Sheet, and notifies the owner via Slack.</p>
+            </div>
+            <div class="zivvo-usecase">
+                <div class="uc-icon">&#128188;</div>
+                <h4>Freelancer Follow-Up Agent</h4>
+                <p>Runs every morning at 8 AM. Checks sent proposals, finds those with no response for 3+ days, drafts personalised follow-up emails, sends via Gmail, and updates the tracker.</p>
+            </div>
+            <div class="zivvo-usecase">
+                <div class="uc-icon">&#129657;</div>
+                <h4>Dental Clinic Reminders</h4>
+                <p>Runs daily at 9 AM. Checks Google Calendar for tomorrow's appointments, sends WhatsApp reminders, handles reschedule requests, and updates the calendar automatically.</p>
+            </div>
+            <div class="zivvo-usecase">
+                <div class="uc-icon">&#128722;</div>
+                <h4>E-Commerce Support Agent</h4>
+                <p>Triggered by incoming email or WhatsApp. Answers FAQs from the knowledge base (shipping, returns, sizing). Escalates complex issues to the owner with a summary.</p>
+            </div>
+        </div>
+
+        <!-- Built By VaioTech -->
+        <div class="zivvo-built-by">
+            <div>
+                <p><strong>Designed, built, and operated entirely by VaioTech.</strong></p>
+                <p>Zivvo demonstrates our end-to-end capability in building production AI SaaS platforms — from architecture and AI engineering to deployment and scaling.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI Deep Dive -->
+<section class="ai-deep" id="ai">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">AI Expertise</div>
+            <h2 class="section-title">AI Is at the Core of What We Do</h2>
+            <p class="section-desc section-desc-center">From building our own AI SaaS platform (Zivvo) to integrating intelligent automation into enterprise systems, AI isn't a bolt-on for us — it's foundational to how we think about every solution.</p>
+        </div>
+        <div class="ai-grid">
+            <div class="ai-card">
+                <div class="ai-icon">&#129302;</div>
+                <h4>AI Agent Development</h4>
+                <p>Autonomous AI agents that reason, plan, and execute multi-step tasks using LLMs with tool-calling capabilities.</p>
+                <ul>
+                    <li>Autonomous reasoning loops</li>
+                    <li>Tool-calling & function execution</li>
+                    <li>Multi-step task planning</li>
+                    <li>Human-in-the-loop escalation</li>
+                    <li>Agent observability & logging</li>
+                </ul>
+            </div>
+            <div class="ai-card">
+                <div class="ai-icon">&#128218;</div>
+                <h4>RAG & Knowledge Systems</h4>
+                <p>Retrieval-Augmented Generation systems that ground AI responses in your business data for accurate, contextual answers.</p>
+                <ul>
+                    <li>Document chunking & embedding</li>
+                    <li>Vector search (pgvector, Pinecone)</li>
+                    <li>Hybrid search strategies</li>
+                    <li>Knowledge base management</li>
+                    <li>Context window optimisation</li>
+                </ul>
+            </div>
+            <div class="ai-card">
+                <div class="ai-icon">&#128172;</div>
+                <h4>Conversational AI</h4>
+                <p>Intelligent chatbots and conversational interfaces that understand context, handle complex queries, and integrate with business systems.</p>
+                <ul>
+                    <li>Multi-turn conversation handling</li>
+                    <li>Intent recognition & routing</li>
+                    <li>CRM & ticketing integration</li>
+                    <li>WhatsApp, Slack, web chat</li>
+                    <li>Sentiment analysis & escalation</li>
+                </ul>
+            </div>
+            <div class="ai-card">
+                <div class="ai-icon">&#128200;</div>
+                <h4>Predictive Analytics</h4>
+                <p>Data-driven insights that help businesses forecast demand, detect anomalies, and make smarter decisions with AI models.</p>
+                <ul>
+                    <li>Demand forecasting models</li>
+                    <li>Customer churn prediction</li>
+                    <li>Anomaly detection systems</li>
+                    <li>Price optimisation</li>
+                    <li>Risk scoring algorithms</li>
+                </ul>
+            </div>
+            <div class="ai-card">
+                <div class="ai-icon">&#9881;&#65039;</div>
+                <h4>AI Integration Services</h4>
+                <p>Embed AI capabilities into your existing applications and workflows using OpenAI, Anthropic Claude, and open-source models.</p>
+                <ul>
+                    <li>OpenAI & Claude API integration</li>
+                    <li>Spring AI & LangChain frameworks</li>
+                    <li>Prompt engineering & optimisation</li>
+                    <li>Model evaluation & selection</li>
+                    <li>Cost optimisation strategies</li>
+                </ul>
+            </div>
+            <div class="ai-card">
+                <div class="ai-icon">&#128640;</div>
+                <h4>AI Product Development</h4>
+                <p>End-to-end AI product development from concept to production, including architecture, engineering, deployment, and scaling.</p>
+                <ul>
+                    <li>AI-first product architecture</li>
+                    <li>SaaS platform development</li>
+                    <li>Scalable inference infrastructure</li>
+                    <li>A/B testing & model monitoring</li>
+                    <li>Production ML ops</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- E-Commerce Showcase -->
+<section class="ecommerce-showcase" id="ecommerce">
+    <div class="container-wide">
+        <div class="text-center">
+            <div class="section-label">E-Commerce Expertise</div>
+            <h2 class="section-title">Building World-Class Commerce Platforms with Medusa</h2>
+            <p class="section-desc section-desc-center">We are experienced Medusa.js practitioners, delivering headless commerce solutions that give businesses complete control over their customer experience, product management, and order fulfilment.</p>
+        </div>
+
+        <!-- Showcase 1: Product Management -->
+        <div class="showcase-grid">
+            <div class="showcase-text">
+                <div class="medusa-badge">&#9889; Powered by Medusa.js</div>
+                <h3>Advanced Product Management</h3>
+                <p>Our Medusa-powered dashboards give your team full control over product catalogues, variants, pricing, and inventory across multiple sales channels and regions.</p>
+                <ul>
+                    <li><span class="check">&#10003;</span> Unlimited product variants & options</li>
+                    <li><span class="check">&#10003;</span> Multi-currency pricing rules</li>
+                    <li><span class="check">&#10003;</span> Bulk import & export capabilities</li>
+                    <li><span class="check">&#10003;</span> Rich media management</li>
+                    <li><span class="check">&#10003;</span> SEO-optimised product pages</li>
+                    <li><span class="check">&#10003;</span> Custom metadata & attributes</li>
+                </ul>
+            </div>
+            <div class="showcase-image">
+                <img src="https://cdn.sanity.io/images/5a711ubd/production/67d3428e87728ff87f57b95518bfcd75d841050b-2176x1960.jpg" alt="Medusa Product Management Dashboard" loading="lazy">
+            </div>
+        </div>
+
+        <!-- Showcase 2: Multi-Channel -->
+        <div class="showcase-grid reverse">
+            <div class="showcase-text">
+                <div class="medusa-badge">&#127760; Multi-Channel Commerce</div>
+                <h3>Sell Everywhere, Manage Centrally</h3>
+                <p>Deploy multiple storefronts from a single backend. Whether you're running a B2B wholesale portal alongside a B2C retail shop, or managing regional storefronts, our Medusa implementations handle it all.</p>
+                <ul>
+                    <li><span class="check">&#10003;</span> Multiple sales channels from one admin</li>
+                    <li><span class="check">&#10003;</span> Channel-specific pricing & promotions</li>
+                    <li><span class="check">&#10003;</span> Unified order management</li>
+                    <li><span class="check">&#10003;</span> Per-channel inventory allocation</li>
+                    <li><span class="check">&#10003;</span> White-label storefront options</li>
+                    <li><span class="check">&#10003;</span> API-first architecture for any frontend</li>
+                </ul>
+            </div>
+            <div class="showcase-image">
+                <img src="https://cdn.sanity.io/images/5a711ubd/production/ff1687455ac13ddce1156aafdb3d742aaeec67fb-2176x1960.jpg" alt="Medusa Multi-Channel Sales Dashboard" loading="lazy">
+            </div>
+        </div>
+
+        <!-- Showcase 3: Inventory -->
+        <div class="showcase-grid">
+            <div class="showcase-text">
+                <div class="medusa-badge">&#128230; Inventory & Warehousing</div>
+                <h3>Real-Time Stock Across Every Location</h3>
+                <p>Our inventory management solutions built on Medusa provide complete visibility across warehouses, retail locations, and fulfilment centres with real-time synchronisation.</p>
+                <ul>
+                    <li><span class="check">&#10003;</span> Multi-warehouse inventory tracking</li>
+                    <li><span class="check">&#10003;</span> Automated stock level alerts</li>
+                    <li><span class="check">&#10003;</span> Batch & serial number tracking</li>
+                    <li><span class="check">&#10003;</span> Returns & exchange management</li>
+                    <li><span class="check">&#10003;</span> Demand forecasting with AI</li>
+                    <li><span class="check">&#10003;</span> Integration with 3PL providers</li>
+                </ul>
+            </div>
+            <div class="showcase-image">
+                <img src="https://cdn.sanity.io/images/5a711ubd/production/fa6f93d4932f3921211ccae6f3dae731fbf621d9-2176x1960.jpg" alt="Medusa Inventory Management Dashboard" loading="lazy">
+            </div>
+        </div>
+
+        <!-- Showcase 4: Promotions -->
+        <div class="showcase-grid reverse">
+            <div class="showcase-text">
+                <div class="medusa-badge">&#127873; Promotions & Pricing</div>
+                <h3>Flexible Promotion Engine</h3>
+                <p>Drive revenue with sophisticated promotional campaigns, discount strategies, and dynamic pricing rules that adapt to your business needs across B2B and B2C channels.</p>
+                <ul>
+                    <li><span class="check">&#10003;</span> Percentage & fixed discounts</li>
+                    <li><span class="check">&#10003;</span> Buy-X-get-Y promotions</li>
+                    <li><span class="check">&#10003;</span> Customer group specific pricing</li>
+                    <li><span class="check">&#10003;</span> Time-limited flash sales</li>
+                    <li><span class="check">&#10003;</span> Volume-based B2B discounts</li>
+                    <li><span class="check">&#10003;</span> Gift cards & store credit</li>
+                </ul>
+            </div>
+            <div class="showcase-image">
+                <img src="https://cdn.sanity.io/images/5a711ubd/production/1d10f87a23c08d4b6dce0b7a496a2fdfdd6fe224-2176x1960.jpg" alt="Medusa Promotion Engine Dashboard" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- B2B vs B2C -->
+<section class="commerce-models" id="commerce-models">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Commerce Models</div>
+            <h2 class="section-title">B2B & B2C Expertise Under One Roof</h2>
+            <p class="section-desc section-desc-center">Whether you're selling to businesses or consumers, we architect commerce platforms tailored to the unique requirements of each model.</p>
+        </div>
+        <div class="models-grid">
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-tag tag-b2b">B2B Commerce</span>
+                    <h3>Business-to-Business Solutions</h3>
+                    <p>Purpose-built platforms for wholesale, distribution, and enterprise procurement with complex pricing, approval workflows, and account management.</p>
+                </div>
+                <ul class="model-features">
+                    <li><span class="dot dot-purple"></span> Company account hierarchies & roles</li>
+                    <li><span class="dot dot-purple"></span> Custom catalogues per customer group</li>
+                    <li><span class="dot dot-purple"></span> Tiered & volume-based pricing</li>
+                    <li><span class="dot dot-purple"></span> Purchase order & approval workflows</li>
+                    <li><span class="dot dot-purple"></span> Credit terms & net payment options</li>
+                    <li><span class="dot dot-purple"></span> Quick reorder & saved baskets</li>
+                    <li><span class="dot dot-purple"></span> ERP & accounting integration</li>
+                    <li><span class="dot dot-purple"></span> Bulk ordering & CSV upload</li>
+                    <li><span class="dot dot-purple"></span> Contract pricing management</li>
+                    <li><span class="dot dot-purple"></span> Sales rep portal & quoting tools</li>
+                </ul>
+            </div>
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-tag tag-b2c">B2C Commerce</span>
+                    <h3>Business-to-Consumer Solutions</h3>
+                    <p>Customer-centric shopping experiences optimised for conversion, retention, and brand loyalty across web and mobile channels.</p>
+                </div>
+                <ul class="model-features">
+                    <li><span class="dot dot-blue"></span> Personalised shopping experiences</li>
+                    <li><span class="dot dot-blue"></span> AI-powered product recommendations</li>
+                    <li><span class="dot dot-blue"></span> One-click checkout optimisation</li>
+                    <li><span class="dot dot-blue"></span> Loyalty programmes & rewards</li>
+                    <li><span class="dot dot-blue"></span> Social commerce integration</li>
+                    <li><span class="dot dot-blue"></span> Mobile-first responsive design</li>
+                    <li><span class="dot dot-blue"></span> Customer reviews & ratings</li>
+                    <li><span class="dot dot-blue"></span> Abandoned cart recovery</li>
+                    <li><span class="dot dot-blue"></span> Multi-payment gateway support</li>
+                    <li><span class="dot dot-blue"></span> SEO & performance optimisation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Capabilities / What We Deliver -->
+<section class="capabilities">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-title">End-to-End Commerce & Enterprise Delivery</h2>
+            <p class="section-desc section-desc-center">From strategy through to post-launch support, we deliver every component needed for a successful digital platform.</p>
+        </div>
+        <div class="cap-grid">
+            <div class="cap-card">
+                <div class="cap-icon">&#128202;</div>
+                <h4>Dashboards & Analytics</h4>
+                <p>Real-time business intelligence dashboards with KPIs, sales analytics, and custom reporting</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#128176;</div>
+                <h4>Payment Processing</h4>
+                <p>Stripe, PayPal, bank transfers, and custom payment orchestration for any market</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#128230;</div>
+                <h4>Order Fulfilment</h4>
+                <p>Automated order routing, shipping label generation, and tracking notifications</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#128100;</div>
+                <h4>Customer Management</h4>
+                <p>CRM integration, customer segmentation, lifetime value tracking, and personalisation</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#128274;</div>
+                <h4>Security & Compliance</h4>
+                <p>PCI DSS, GDPR, SOC 2 compliance with enterprise-grade security practices</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#127760;</div>
+                <h4>Multi-Region</h4>
+                <p>Localised experiences with multi-language, multi-currency, and regional tax rules</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#128241;</div>
+                <h4>Mobile Commerce</h4>
+                <p>Progressive web apps and native mobile experiences optimised for conversion</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-icon">&#9889;</div>
+                <h4>Performance</h4>
+                <p>Sub-second page loads, CDN delivery, and auto-scaling for traffic spikes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Integrations -->
+<section class="integrations">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Integration Expertise</div>
+            <h2 class="section-title">We Connect Everything</h2>
+            <p class="section-desc section-desc-center">Deep experience integrating commerce platforms with ERP systems, payment providers, shipping carriers, CRMs, and third-party services.</p>
+        </div>
+        <div class="int-grid">
+            <div class="int-card">
+                <div class="int-icon">&#128179;</div>
+                <div>
+                    <h4>Stripe</h4>
+                    <p>Payments & billing</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128176;</div>
+                <div>
+                    <h4>PayPal</h4>
+                    <p>Consumer payments</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128666;</div>
+                <div>
+                    <h4>Shipping Carriers</h4>
+                    <p>DHL, FedEx, Royal Mail</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128200;</div>
+                <div>
+                    <h4>Salesforce</h4>
+                    <p>CRM & sales cloud</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128209;</div>
+                <div>
+                    <h4>SAP / Oracle</h4>
+                    <p>ERP integration</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128232;</div>
+                <div>
+                    <h4>Mailchimp / SendGrid</h4>
+                    <p>Email marketing</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128202;</div>
+                <div>
+                    <h4>Google Analytics</h4>
+                    <p>Tracking & reporting</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128275;</div>
+                <div>
+                    <h4>Auth0 / Okta</h4>
+                    <p>Identity & access</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#9729;&#65039;</div>
+                <div>
+                    <h4>AWS / Azure / GCP</h4>
+                    <p>Cloud infrastructure</p>
+                </div>
+            </div>
+            <div class="int-card">
+                <div class="int-icon">&#128451;</div>
+                <div>
+                    <h4>Xero / QuickBooks</h4>
+                    <p>Accounting sync</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industries -->
+<section class="industries" id="industries">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Industries We Serve</div>
+            <h2 class="section-title">Deep Domain Expertise</h2>
+            <p class="section-desc section-desc-center">Nearly two decades of experience across regulated, high-stakes industries where reliability, security, and performance are non-negotiable.</p>
+        </div>
+        <div class="industries-grid">
+            <div class="industry-card">
+                <div class="icon">&#127974;</div>
+                <h3>Financial Services</h3>
+                <p>Trading platforms, risk management systems, regulatory compliance tools, and secure data processing for financial institutions. PCI DSS and FCA compliant solutions.</p>
+            </div>
+            <div class="industry-card">
+                <div class="icon">&#127909;</div>
+                <h3>Media & Entertainment</h3>
+                <p>Content management, streaming infrastructure, audience analytics, digital asset management, and subscription commerce for media companies.</p>
+            </div>
+            <div class="industry-card">
+                <div class="icon">&#128176;</div>
+                <h3>Banking</h3>
+                <p>Core banking integrations, digital banking platforms, payment gateways, Open Banking APIs, and regulatory technology solutions.</p>
+            </div>
+            <div class="industry-card">
+                <div class="icon">&#128722;</div>
+                <h3>Retail & E-Commerce</h3>
+                <p>Omnichannel commerce platforms, marketplace solutions, point-of-sale integration, and customer loyalty systems for modern retailers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="process">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">How We Work</div>
+            <h2 class="section-title">Our Delivery Process</h2>
+            <p class="section-desc section-desc-center">A proven methodology refined over 18+ years of delivering enterprise technology and commerce platforms.</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-num">1</div>
+                <h4>Discovery & Strategy</h4>
+                <p>Deep-dive into your business requirements, technical landscape, and growth objectives to define the optimal solution architecture.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">2</div>
+                <h4>Design & Architecture</h4>
+                <p>UX/UI design, system architecture, integration mapping, and technical specification with your team's input at every stage.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">3</div>
+                <h4>Agile Development</h4>
+                <p>Iterative sprints with continuous delivery, automated testing, and regular demos to ensure alignment and rapid progress.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">4</div>
+                <h4>Launch & Evolve</h4>
+                <p>Production deployment with zero-downtime strategies, monitoring, performance optimisation, and ongoing support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <div class="section-label">About Us</div>
+                <h2>Building Technology Solutions Since 2008</h2>
+                <p>VaioTech was founded with a clear mission: to bridge the gap between business needs and technology capabilities. For over 18 years, we've been helping enterprises across the UK and beyond transform their operations through intelligent technology and scalable commerce platforms.</p>
+                <p>Our team brings deep expertise in AI, headless commerce, cloud architecture, and enterprise software. We've delivered everything from high-traffic B2C storefronts to complex B2B procurement platforms, CRM systems, and real-time stock management solutions for businesses across multiple industries.</p>
+                <p>As experienced Medusa.js practitioners, we specialise in building headless commerce ecosystems that give businesses the flexibility to innovate without the constraints of traditional monolithic platforms.</p>
+                <ul class="about-highlights">
+                    <li>UK-based IT consultancy with global delivery capabilities</li>
+                    <li>Medusa.js headless commerce specialists</li>
+                    <li>B2B and B2C platform expertise</li>
+                    <li>CRM, stock management, and ERP integration</li>
+                    <li>Specialists in AI-driven business transformation</li>
+                    <li>Proven track record in financial services and banking</li>
+                    <li>End-to-end delivery from strategy to support</li>
+                    <li>Agile, transparent, and partnership-driven approach</li>
+                </ul>
+            </div>
+            <div class="about-visual">
+                <div class="year">2008</div>
+                <div class="since">Established</div>
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <div class="num">18+</div>
+                        <div class="lbl">Years in Business</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="num">4</div>
+                        <div class="lbl">Core Sectors</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="num">B2B+B2C</div>
+                        <div class="lbl">Commerce Models</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="num">UK</div>
+                        <div class="lbl">Headquartered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="tech-stack">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Technology</div>
+            <h2 class="section-title">Our Technology Stack</h2>
+            <p class="section-desc section-desc-center">We work with modern, proven technologies that scale with your business and stand the test of time.</p>
+        </div>
+        <div class="tech-grid">
+            <span class="tech-tag">Medusa.js</span>
+            <span class="tech-tag">Next.js</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Java / Spring Boot</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Redis</span>
+            <span class="tech-tag">Elasticsearch</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Kubernetes</span>
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Azure</span>
+            <span class="tech-tag">Google Cloud</span>
+            <span class="tech-tag">Terraform</span>
+            <span class="tech-tag">GraphQL</span>
+            <span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">Stripe</span>
+            <span class="tech-tag">OpenAI / Claude</span>
+            <span class="tech-tag">TailwindCSS</span>
+            <span class="tech-tag">Vercel</span>
+            <span class="tech-tag">Railway</span>
+            <span class="tech-tag">DigitalOcean</span>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Let's Build Something Great Together</h2>
+        <p class="section-desc">Ready to transform your business with an e-commerce platform, CRM system, or AI-powered solution? Let's talk.</p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <div class="icon-circle">&#9993;&#65039;</div>
+                    <div>
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value"><a href="mailto:info@vaiotech.co.uk">info@vaiotech.co.uk</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon-circle">&#128222;</div>
+                    <div>
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value"><a href="tel:+447564172869">+44 7564 172869</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon-circle">&#128205;</div>
+                    <div>
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">C/O SG Accounting<br>1 Cedar Office Park, Cobham Road<br>Wimborne, United Kingdom<br>BH21 7SB</div>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--gray-50); border-radius: 10px; border: 1px solid var(--gray-200);">
+                    <h4 style="font-size: 0.95rem; color: var(--gray-900); margin-bottom: 0.5rem;">Quick Response Guarantee</h4>
+                    <p style="font-size: 0.85rem; color: var(--gray-600);">We respond to all enquiries within 24 hours. For urgent matters, call us directly.</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form action="mailto:info@vaiotech.co.uk" method="POST" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="Name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="you@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="Company" placeholder="Your company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest" name="Interest">
+                            <option value="">Select a service...</option>
+                            <option value="E-Commerce Platform">E-Commerce Platform (Medusa)</option>
+                            <option value="B2B Commerce">B2B Commerce Solution</option>
+                            <option value="B2C Commerce">B2C Commerce Solution</option>
+                            <option value="CRM Application">CRM Application</option>
+                            <option value="Stock Management">Stock & Inventory Management</option>
+                            <option value="AI & Automation">AI & Intelligent Automation</option>
+                            <option value="Cloud Migration">Cloud Migration</option>
+                            <option value="API Integration">API & System Integration</option>
+                            <option value="Custom Development">Custom Application Development</option>
+                            <option value="Payment Platform">Payment & Cash Platform</option>
+                            <option value="Support & Maintenance">Support & Maintenance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Project</label>
+                        <textarea id="message" name="Message" required placeholder="Describe your project, goals, and any specific requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-about">
+            <div class="footer-brand">
+                <img src="images/logo.svg" alt="VaioTech">
+                <span>VaioTech</span>
+            </div>
+            <p>Enterprise technology solutions and headless commerce platforms. Helping businesses innovate since 2008.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#ai">AI Solutions</a></li>
+                <li><a href="#ecommerce">E-Commerce</a></li>
+                <li><a href="#services">CRM Applications</a></li>
+                <li><a href="#services">Stock Management</a></li>
+                <li><a href="#services">Cloud Migration</a></li>
+                <li><a href="#services">API Integration</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="https://zivvo.ai" target="_blank">Zivvo.ai</a></li>
+                <li><a href="#ecommerce">Medusa Commerce</a></li>
+                <li><a href="#commerce-models">B2B Solutions</a></li>
+                <li><a href="#commerce-models">B2C Solutions</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2008 &ndash; 2026 VaioTech Ltd. All rights reserved. | Simply Connected
+    </div>
+</footer>
+
+</body>
+</html>

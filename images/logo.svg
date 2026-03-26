@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 60">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6B3FA0"/>
+      <stop offset="100%" style="stop-color:#3B82C4"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="40" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="44" fill="url(#grad)">VAIOTECH</text>
+  <text x="2" y="56" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="12" fill="#8B5FBF" letter-spacing="4">SIMPLY CONNECTED</text>
+</svg>
